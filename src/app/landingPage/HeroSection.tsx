@@ -2,13 +2,16 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 
 export default function HeroSection() {
+  const router = useRouter();
+
   return (
     <section className="container mx-auto flex-1 flex items-center py-12 lg:py-24 z-10 mt-16 w-full">
       <div className="grid lg:grid-cols-2 gap-12 items-center w-full">
         <motion.div 
-          className="flex justify-center"
+          className="flex justify-center scale-135"
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
@@ -17,7 +20,7 @@ export default function HeroSection() {
           <Image 
             src="/codelingo.png" 
             alt="Mascote Codelingo a programar" 
-            width={1920} 
+            width={3840} 
             height={1920} 
             priority
             className="max-w-full h-auto"
@@ -46,10 +49,16 @@ export default function HeroSection() {
             viewport={{ once: true }}
             transition={{ delay: 0.3, duration: 0.6 }}
           >
-            <button className="bg-verde text-white font-bold py-3 px-8 rounded-full text-xl shadow-lg transform hover:scale-105 transition-transform hover:shadow-xl">
+            <button 
+              onClick={() => router.push("/linguagem")}
+              className="bg-verde text-white font-bold py-3 px-8 rounded-full text-xl shadow-lg transform hover:scale-105 transition-transform hover:shadow-xl"
+            >
               Comece GRÁTIS
             </button>
-            <button className="bg-roxo text-white font-bold py-3 px-8 rounded-full text-xl shadow-lg transform hover:scale-105 transition-transform hover:shadow-xl">
+            <button 
+              onClick={() => router.push("/login")}
+              className="bg-roxo text-white font-bold py-3 px-8 rounded-full text-xl shadow-lg transform hover:scale-105 transition-transform hover:shadow-xl"
+            >
               Já tenho conta
             </button>
           </motion.div>
@@ -61,7 +70,7 @@ export default function HeroSection() {
             viewport={{ once: true }}
             transition={{ delay: 0.5, duration: 0.6 }}
           >
-            <Image src="/simbolo pyhton.png" alt="Python" width={40} height={40}/>
+            <Image src="/Python.svg" alt="Python" width={60} height={60}/>
             <Image src="/simbolo javascript.png" alt="JavaScript" width={70} height={70} className="-translate-y-6"/>
             <Image src="/simbolo C++.png" alt="C++" width={40} height={40} />
             <Image src="/simbolo C.png" alt="C#" width={50} height={50} className="-translate-y-6"/>
@@ -69,6 +78,5 @@ export default function HeroSection() {
         </div>
       </div>
     </section>
-    
   );
 }
