@@ -1,5 +1,7 @@
-import { postRouter } from "@/server/api/routers/post";
 import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc";
+import { perguntaRouter } from "./routers/perguntas";
+import { linguagensRouter } from "./routers/linguagens";
+import { usuarioRouter } from "./routers/usuario";
 
 /**
  * This is the primary router for your server.
@@ -7,7 +9,9 @@ import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc";
  * All routers added in /api/routers should be manually added here.
  */
 export const appRouter = createTRPCRouter({
-  post: postRouter,
+  pergunta: perguntaRouter,
+  linguagens: linguagensRouter,
+  usuario: usuarioRouter,
 });
 
 // export type definition of API
